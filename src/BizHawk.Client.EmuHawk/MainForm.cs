@@ -1775,7 +1775,12 @@ namespace BizHawk.Client.EmuHawk
 
 				if (!Emulator.IsNull())
 				{
-					sb.Append($"{Game.Name} [{Emulator.GetSystemDisplayName()}] - ");
+					// Titled after the ROM file rather than the database's title for it, as Save RAM is named.
+					// Those titles are canonical per game, so copies of one ROM running side by side all had
+					// the same window title and a capture tool could not tell them apart. Falls back to the
+					// title when there is no file.
+					var title = string.IsNullOrWhiteSpace(Game.FileName) ? Game.Name : Game.FileName;
+					sb.Append($"{title} [{Emulator.GetSystemDisplayName()}] - ");
 					var movie = MovieSession.Movie;
 					if (movie.IsActive())
 					{
